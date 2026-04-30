@@ -58,6 +58,8 @@ spec:
           image: "{{ .Values.images.dekaf.repository }}:{{ .Values.images.dekaf.tag }}"
           imagePullPolicy: "{{ template "pulsar.imagePullPolicy" (dict "image" .Values.images.dekaf "root" .) }}"
           env:
+          - name: DEKAF_PUBLIC_BASE_URL
+            value: "http://{{ template "pulsar.fullname" . }}-{{ .Values.dekaf.component}}.{{ include "pulsar.namespace" . }}.svc.{{ .Values.clusterDomain }}:8090"
           - name: DEKAF_PULSAR_WEB_URL
             value: "http://{{ template "pulsar.fullname" . }}-{{ .Values.broker.component }}:{{ .Values.broker.ports.http }}"
           - name: DEKAF_PULSAR_BROKER_URL
